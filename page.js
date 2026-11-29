@@ -21,7 +21,9 @@ document.querySelectorAll('[data-fog]').forEach(h => {
       });
       c.replaceWith(frag);
     } else if (c.nodeType === 1 && c.hasAttribute('data-word')) {
-      c.classList.add('fog-w'); c.style.setProperty('--i', i++); /* a word with inner markup (letter-pair fixes) blurs in as one */
+      /* a word with inner markup (letter-pair fixes) blurs in as one; rebuilt as a fresh element so it starts hidden like the rest */
+      const w = document.createElement('span'); w.className = 'fog-w'; w.innerHTML = c.innerHTML;
+      w.style.setProperty('--i', i++); c.replaceWith(w);
     } else if (c.nodeType === 1) walk(c);
   });
   walk(h);

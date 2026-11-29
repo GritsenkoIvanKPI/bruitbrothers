@@ -221,7 +221,9 @@ html.drawer-open { overflow: hidden; }
    descenders reach outside that box (line-height 0.98), so the box gets a safe margin on every side, cancelled by negative margins:
    the layout does not move, but nothing is clipped (Safari also kept the cut after the animation). */
 .page-title .fog-w { padding: 0.28em 0.3em 0.32em; margin: -0.28em -0.3em -0.32em; } /* room for the y tail reaching left, f hook reaching right */
-.ls0 { letter-spacing: 0; } /* letter pairs that collide at the tight display tracking: 'fi' gets its ligature back, the 'r' stops touching the 'a' */
+.ls0 { letter-spacing: 0; } /* the 'r' in 'brand' stops touching the 'a' */
+.f-i { letter-spacing: 0.06em; } /* 'first': f and i stay separate (no ligature), so the i keeps its dot clear of the f hook */
+.page-title { font-variant-ligatures: no-common-ligatures; }
 @media (min-width: 900px) {
   /* gap between the header and the title is 20% larger than the plain half-screen band gives:
      band = 50svh + 0.2 x (50svh - header - two title lines - bottom padding) */
