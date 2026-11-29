@@ -81,7 +81,7 @@
   .ab-system .ab-h2 { max-width: none; white-space: nowrap; } /* 'Our services work as one connected system.' on one line */
   .ab-flow { --nudge: clamp(3px, 0.36vw, 5.5px); }
   .ab-flow__text { max-width: none; font-size: clamp(17px, 1.25vw, 23px); }
-  .ab-flow__item--extra .ab-flow__text { max-width: 52ch; }
+  .ab-flow__item--extra .ab-flow__text { max-width: none; text-wrap: wrap; } /* lines set by hand: 'whether that means' / 'refining the existing one.' end the first two */
   /* principles: three columns with a rule between them */
   .ab-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: var(--s5); padding-bottom: var(--s5); }
   /* headings on one row, texts on the next: every text starts at the same height, whatever the heading length */
@@ -174,7 +174,7 @@
       <li class="ab-flow__item"><h3 class="ab-flow__name">Media Activation</h3><p class="ab-flow__text">takes it all live through digital advertising.</p></li>
       <li class="ab-flow__arrow" aria-hidden="true">↓</li>
       <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Measurement</h3><p class="ab-flow__text">quantifies the impact and anticipates the next move.</p></li>
-      <li class="ab-flow__item ab-flow__item--extra"><h3 class="ab-flow__name">Visual Identity</h3><p class="ab-flow__text">joins the sequence only when actually needed, whether that means developing an entirely new identity or refining the existing one. If the current visual system already serves your brand well, we respect and stick to it.</p></li>
+      <li class="ab-flow__item ab-flow__item--extra"><h3 class="ab-flow__name">Visual Identity</h3><p class="ab-flow__text">joins the sequence only when actually needed, whether that means<br class="br-d"> developing an entirely new identity or refining the existing one.<br class="br-d"> If the current visual system already serves your brand well,<br class="br-d"> we respect and stick to it.</p></li>
     </ol>
   </section>
 
