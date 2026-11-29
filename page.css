@@ -204,7 +204,7 @@ html.drawer-open { overflow: hidden; }
 .cta-pitch { display: flex; flex-direction: column; align-items: flex-start; }
 .cta-pitch__lead { font-family: var(--text); font-weight: 500; font-size: var(--t-lead); line-height: 1.08; letter-spacing: -0.03em; }
 .cta-pitch__btn { margin-top: 17px; min-width: min(100%, 420px); min-height: clamp(56px, 4.4vw, 76px); font-size: clamp(14px, 1vw, 16px); }
-@media (min-width: 900px) { .cta-pitch__btn { margin-top: var(--s3); } }
+@media (min-width: 900px) { .cta-pitch__btn { margin-top: calc(var(--s3) * 0.9); } } /* 10% closer to the heading */
 /* Blue opening band, identical on every inner page: the title stands on the bottom of the band.
    Title = the homepage first-screen slogan: same size and line spacing. */
 .page-band { position: relative; display: flex; flex-direction: column; justify-content: flex-end;
