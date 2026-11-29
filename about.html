@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/favicon-512.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="https://use.typekit.net/rix1cmb.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); window.__touchDither = matchMedia('(hover: none), (pointer: coarse)').matches;</script>
 <link rel="stylesheet" href="page.css">
 <style>
 /* ============ About ============ */
@@ -30,6 +30,8 @@
 .ab-system { padding-top: var(--s4); padding-bottom: var(--s4); }
 .ab-h2 { max-width: 20ch; font-family: var(--text); font-weight: 600; font-size: var(--t-sans-h); line-height: 1.08; letter-spacing: -0.03em; }
 .ab-flow { margin: var(--s4) 0 0; padding: 0; list-style: none; }
+.ab-system__media { width: 55vw; margin: var(--s4) 0 0; aspect-ratio: 896 / 1200; } /* one quiet picture: the cradle, four balls in line + one waiting (Visual Identity) */
+.ab-system__media img { width: 100%; height: 100%; object-fit: cover; }
 .ab-flow__item { --k: 0; }
 .ab-flow__name { margin: 0; font-weight: 600; font-size: clamp(24px, 2vw, 38px); line-height: 1.05; letter-spacing: -0.03em; }
 .ab-flow__text { margin-top: var(--s1); max-width: 34ch; font-size: 18px; line-height: 1.25; }
@@ -79,6 +81,9 @@
   .ab-intro__copy { margin-left: 50%; }
   .ab-system { padding-top: var(--s5); padding-bottom: var(--s5); }
   .ab-system .ab-h2 { max-width: none; white-space: nowrap; } /* 'Our services work as one connected system.' on one line */
+  .ab-system__body { display: grid; grid-template-columns: 1fr 1fr; align-items: start; margin-top: var(--s4); } /* photo left, list from the centre line (= intro copy) */
+  .ab-system__body .ab-flow { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .ab-system__media { grid-column: 1; grid-row: 1; width: min(22vw, 380px); margin: 0; }
   .ab-flow { --nudge: clamp(3px, 0.36vw, 5.5px); }
   .ab-flow__text { max-width: none; font-size: clamp(17px, 1.25vw, 23px); }
   .ab-flow__item--extra .ab-flow__text { max-width: none; text-wrap: wrap; } /* lines set by hand: 'whether that means' / 'refining the existing one.' end the first two */
@@ -165,16 +170,21 @@
 
   <section class="ab-system wrap" aria-labelledby="system-title">
     <h2 class="ab-h2" id="system-title" data-reveal>Our services work as one connected system.</h2>
-    <ol class="ab-flow" role="list" data-stair>
-      <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Strategy</h3><p class="ab-flow__text">defines what the brand stands for, where it can grow, and how it should compete.</p></li>
-      <li class="ab-flow__arrow" aria-hidden="true">↓</li>
-      <li class="ab-flow__item"><h3 class="ab-flow__name">Campaign Development</h3><p class="ab-flow__text">turns that strategy into unmissable messages and ads.</p></li>
-      <li class="ab-flow__arrow" aria-hidden="true">↓</li>
-      <li class="ab-flow__item"><h3 class="ab-flow__name">Media Activation</h3><p class="ab-flow__text">takes it all live through digital advertising.</p></li>
-      <li class="ab-flow__arrow" aria-hidden="true">↓</li>
-      <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Measurement</h3><p class="ab-flow__text">quantifies the impact and anticipates the next move.</p></li>
-      <li class="ab-flow__item ab-flow__item--extra"><h3 class="ab-flow__name">Visual Identity</h3><p class="ab-flow__text">joins the sequence only when actually needed, whether that means<br class="br-d"> developing an entirely new identity or refining the existing one.<br class="br-d"> If the current visual system already serves your brand well,<br class="br-d"> we respect and stick to it.</p></li>
-    </ol>
+    <div class="ab-system__body">
+      <figure class="ab-system__media" data-reveal>
+        <img src="assets/img/connected-system.jpg" srcset="assets/img/connected-system-m.jpg 597w, assets/img/connected-system.jpg 896w" sizes="(min-width: 900px) 22vw, 55vw" alt="Newton's cradle: one steel ball swings into a row of three, a fifth ball rests apart on the table" data-dither loading="lazy" width="896" height="1200">
+      </figure>
+      <ol class="ab-flow" role="list" data-stair>
+        <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Strategy</h3><p class="ab-flow__text">defines what the brand stands for, where it can grow, and how it should compete.</p></li>
+        <li class="ab-flow__arrow" aria-hidden="true">↓</li>
+        <li class="ab-flow__item"><h3 class="ab-flow__name">Campaign Development</h3><p class="ab-flow__text">turns that strategy into unmissable messages and ads.</p></li>
+        <li class="ab-flow__arrow" aria-hidden="true">↓</li>
+        <li class="ab-flow__item"><h3 class="ab-flow__name">Media Activation</h3><p class="ab-flow__text">takes it all live through digital advertising.</p></li>
+        <li class="ab-flow__arrow" aria-hidden="true">↓</li>
+        <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Measurement</h3><p class="ab-flow__text">quantifies the impact and anticipates the next move.</p></li>
+        <li class="ab-flow__item ab-flow__item--extra"><h3 class="ab-flow__name">Visual Identity</h3><p class="ab-flow__text">joins the sequence only when actually needed, whether that means<br class="br-d"> developing an entirely new identity or refining the existing one.<br class="br-d"> If the current visual system already serves your brand well,<br class="br-d"> we respect and stick to it.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="ab-principles on-blue wrap" aria-label="How we work">
@@ -208,6 +218,19 @@
 </footer>
 
 <script src="page.js"></script>
+<script type="module">
+  // same dither treatment as the homepage photos
+  if (window.__touchDither) {
+    const { initTouchDither } = await import('./dither-touch.js');
+    initTouchDither({ colorDark: '#15209f', colorLight: '#f0ede5' });
+  } else {
+    const { initDitherHover } = await import('./dither-hover.js');
+    initDitherHover({
+      colorDark: '#15209f', colorLight: '#f0ede5', zIndex: 1, selector: '[data-dither]',
+      params: { biasNoiseSpeed: 0.25, biasPulseSpeed: 0.5, biasAnimationStrength: 0.06, pixelSizeMultiplier: 3, trailIntensityMultiplier: 0.7, enterDuration: 1.4, trail: { decayRate: 0.08 } },
+    });
+  }
+</script>
 
 </body>
 </html>
