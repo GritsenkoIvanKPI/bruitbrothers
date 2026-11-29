@@ -239,6 +239,8 @@ h1, h2, h3, .display, p, li, .label { text-wrap: pretty; }
 .drawer__label { font-family: var(--mono); font-weight: 400; }
 .drawer__contacts { display: grid; justify-items: start; gap: var(--s1); font-style: normal; font-size: clamp(17px, 1.4vw, 22px); line-height: var(--lh-text); }
 .drawer__contacts > * { display: inline-flex; align-items: center; min-height: 32px; }
+.drawer__contacts a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: opacity 0.3s var(--ease); } /* plain underlined links, no letter scramble (as on Contact) */
+.drawer__contacts a:hover { opacity: 0.7; }
 .drawer__contacts a:active { opacity: 0.6; }
 /* functional elements in IBM Plex Mono */
 .btn, .header__menu, .drawer__close, .footer__info { font-family: var(--mono); font-weight: 400; }
@@ -915,8 +917,8 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
       <!-- TODO: same details as the future Contact page; replace the address and LinkedIn placeholders with the real ones -->
       <address class="drawer__contacts">
         <span>Office address, City, Postcode</span>
-        <a class="link link--plain" href="mailto:hello@bruitbrothers.com" data-decrypt>hello@bruitbrothers.com</a>
-        <a class="link link--plain" href="https://www.linkedin.com/company/bruit-brothers" target="_blank" rel="noopener" data-decrypt>LinkedIn</a>
+        <a class="link link--plain" href="mailto:hello@bruitbrothers.com">hello@bruitbrothers.com</a>
+        <a class="link link--plain" href="https://www.linkedin.com/company/bruit-brothers" target="_blank" rel="noopener">LinkedIn</a>
       </address>
     </div>
   </div>

@@ -132,6 +132,9 @@ h1, h2, p { text-wrap: pretty; }
 .drawer__label { font-family: var(--mono); font-weight: 400; }
 .drawer__contacts { display: grid; justify-items: start; gap: var(--s1); font-size: clamp(17px, 1.4vw, 22px); line-height: var(--lh-text); }
 .drawer__contacts > * { display: inline-flex; align-items: center; min-height: 32px; }
+.drawer__contacts a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: opacity 0.3s var(--ease); } /* plain underlined links, no letter scramble (as on Contact) */
+.drawer__contacts a:hover { opacity: 0.7; }
+.drawer__contacts a:active { opacity: 0.5; }
 .btn, .header__menu, .drawer__close { font-family: var(--mono); font-weight: 400; letter-spacing: 0.02em; }
 .btn { -webkit-text-stroke: 0.4px currentColor; }
 html.drawer-open { overflow: hidden; }
