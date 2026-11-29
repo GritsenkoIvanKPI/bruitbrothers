@@ -20,6 +20,8 @@ document.querySelectorAll('[data-fog]').forEach(h => {
         });
       });
       c.replaceWith(frag);
+    } else if (c.nodeType === 1 && c.hasAttribute('data-word')) {
+      c.classList.add('fog-w'); c.style.setProperty('--i', i++); /* a word with inner markup (letter-pair fixes) blurs in as one */
     } else if (c.nodeType === 1) walk(c);
   });
   walk(h);
