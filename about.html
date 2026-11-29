@@ -30,7 +30,7 @@
 .ab-system { padding-top: var(--s4); padding-bottom: var(--s4); }
 .ab-h2 { max-width: 20ch; font-family: var(--text); font-weight: 600; font-size: var(--t-sans-h); line-height: 1.08; letter-spacing: -0.03em; }
 .ab-flow { margin: var(--s4) 0 0; padding: 0; list-style: none; }
-.ab-system__media { width: 55vw; margin: var(--s4) 0 0; aspect-ratio: 896 / 1200; } /* one quiet picture: the cradle, four balls in line + one waiting (Visual Identity) */
+.ab-system__media { width: 38.5vw; margin: var(--s4) 0 0; aspect-ratio: 896 / 1200; } /* one quiet picture: the cradle, four balls in line + one waiting (Visual Identity) */
 .ab-system__media img { width: 100%; height: 100%; object-fit: cover; }
 .ab-flow__item { --k: 0; }
 .ab-flow__name { margin: 0; font-weight: 600; font-size: clamp(24px, 2vw, 38px); line-height: 1.05; letter-spacing: -0.03em; }
@@ -83,7 +83,7 @@
   .ab-system .ab-h2 { max-width: none; white-space: nowrap; } /* 'Our services work as one connected system.' on one line */
   .ab-system__body { display: grid; grid-template-columns: 1fr 1fr; align-items: start; margin-top: var(--s4); } /* photo left, list from the centre line (= intro copy) */
   .ab-system__body .ab-flow { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .ab-system__media { grid-column: 1; grid-row: 1; width: min(22vw, 380px); margin: 0; }
+  .ab-system__media { grid-column: 1; grid-row: 1; width: min(15.4vw, 266px); margin: 0; } /* 30% smaller */
   .ab-flow { --nudge: clamp(3px, 0.36vw, 5.5px); }
   .ab-flow__text { max-width: none; font-size: clamp(17px, 1.25vw, 23px); }
   .ab-flow__item--extra .ab-flow__text { max-width: none; text-wrap: wrap; } /* lines set by hand: 'whether that means' / 'refining the existing one.' end the first two */
@@ -172,7 +172,7 @@
     <h2 class="ab-h2" id="system-title" data-reveal>Our services work as one connected system.</h2>
     <div class="ab-system__body">
       <figure class="ab-system__media" data-reveal>
-        <img src="assets/img/connected-system.jpg" srcset="assets/img/connected-system-m.jpg 597w, assets/img/connected-system.jpg 896w" sizes="(min-width: 900px) 22vw, 55vw" alt="Newton's cradle: one steel ball swings into a row of three, a fifth ball rests apart on the table" data-dither loading="lazy" width="896" height="1200">
+        <img src="assets/img/connected-system.jpg" srcset="assets/img/connected-system-m.jpg 597w, assets/img/connected-system.jpg 896w" sizes="(min-width: 900px) 16vw, 39vw" alt="Newton's cradle: one steel ball swings into a row of three, a fifth ball rests apart on the table" data-dither loading="lazy" width="896" height="1200">
       </figure>
       <ol class="ab-flow" role="list" data-stair>
         <li class="ab-flow__item"><h3 class="ab-flow__name">Brand Strategy</h3><p class="ab-flow__text">defines what the brand stands for, where it can grow, and how it should compete.</p></li>
