@@ -216,7 +216,7 @@ html.drawer-open { overflow: hidden; }
 /* optional label right above the title (minimal step); the band's top padding gives back its height, so every band stays the same size */
 .page-band__label { margin-bottom: var(--s1); font-family: var(--mono); font-weight: 400; line-height: 1.5; }
 .page-band:has(> .page-band__label) { --label-h: calc(var(--t-label) * 1.5 + var(--s1)); }
-.page-title { font-size: calc((100vw - 2 * var(--g)) / 6.75); line-height: 0.98; white-space: nowrap; } /* fixed line breaks */
+.page-title { font-size: calc((100vw - 2 * var(--g)) / 6.75); line-height: 1.04; letter-spacing: -0.02em; white-space: nowrap; } /* fixed line breaks; a little more air than the display default so letters and lines never touch */
 /* Each word is its own layer while it blurs in, and a layer is cut to the word's box. Display-face ascenders, i-dots and
    descenders reach outside that box (line-height 0.98), so the box gets a safe margin on every side, cancelled by negative margins:
    the layout does not move, but nothing is clipped (Safari also kept the cut after the animation). */
