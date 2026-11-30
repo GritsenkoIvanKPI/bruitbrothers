@@ -70,6 +70,7 @@
 @media (max-width: 899px) {
   /* phones: headings on the margin, copy and services on one guide, the logo box's right edge (as on the homepage) */
   .ab-intro__copy, .ab-flow { margin-left: var(--logo-box); }
+  .ab-hero__title { font-size: calc((100vw - 2 * var(--g)) / 7); } /* '8 years in the game.' on one line */
   .ab-h2 { font-size: var(--t-lead); text-wrap: balance; }
   .ab-flow { margin-top: var(--s3); }
   .ab-flow__name { font-size: min(24px, calc((100vw - 2 * var(--g) - var(--logo-box)) / 10.7)); } /* 'Campaign Development' stays on one line */
@@ -86,6 +87,7 @@
   .ab-principle h2 { font-size: min(26px, calc((100vw - 2 * var(--g)) / 11.4)); text-wrap: balance; }
   .ab-legal { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) { .ab-hero__title { font-size: calc((100vw - 2 * var(--g)) / 12.6); } }
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .ab-flow > *, .js .ab-flow.is-in > * { opacity: 1; transform: none; } }
 @media (min-width: 900px) {
   /* who we are: steps in to the centre line, like the homepage intro copy */
@@ -169,7 +171,7 @@
 
 <main id="top">
   <section class="ab-hero page-band on-blue wrap" aria-labelledby="about-title">
-    <h1 class="ab-hero__title page-title display" id="about-title" data-reveal data-fog>8&nbsp;years in<br class="br-m"> the game.<br> No blind bets<br class="br-m"> at your expense.</h1>
+    <h1 class="ab-hero__title page-title display" id="about-title" data-reveal data-fog>8&nbsp;years in the game.<br> No blind bets<br class="br-m"> at your expense.</h1>
   </section>
 
   <section class="ab-intro wrap" aria-label="Who we are">
