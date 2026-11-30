@@ -23,7 +23,8 @@
 /* contact details: quiet, flush left */
 .contact__details { display: grid; justify-items: start; align-content: start; gap: var(--s2); font-size: 18px; line-height: var(--lh-text); }
 .contact__details p { margin: 0; }
-.contact__links { display: grid; justify-items: start; }
+/* email + LinkedIn always on one line; the gap gives way first on narrow screens */
+.contact__links { display: flex; white-space: nowrap; column-gap: max(10px, min(var(--s3), calc(100vw - 2 * var(--g) - 270px))); }
 /* email + LinkedIn: plain underlined links (no letter scramble) */
 .contact__links a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: opacity 0.3s var(--ease); }
 .contact__links a:hover { opacity: 0.7; }
@@ -46,7 +47,8 @@
   .contact .cta-pitch__lead { white-space: nowrap; } /* 'We take the mess – you take the win.' on one line */
   .contact__cell--info { border-top: 0; border-left: 1px solid var(--blue); }
   /* details line up with the top of the phrase */
-  .contact__details { padding-top: 0.35em; font-size: clamp(17px, 1.35vw, 24px); }
+  .contact__details { padding-top: 0.35em; font-size: min(clamp(17px, 1.35vw, 24px), calc((100vw / 3 - 2 * var(--g) - 14px) / 15)); } /* narrow desktops: a touch smaller so both links share a line */
+  .contact__links { column-gap: clamp(12px, calc(100vw / 3 - 2 * var(--g) - 15em - 4px), var(--s3)); }
 }
 /* short screens (Safari with its bars, iPhone SE): less air, links side by side, so the page still fits one screen */
 @media (max-width: 899px) and (max-height: 760px) {
@@ -54,7 +56,6 @@
   .contact__cell--pitch { padding-top: var(--s2); padding-bottom: var(--s2); }
   .contact__cell--info { padding-bottom: calc(var(--s1) + env(safe-area-inset-bottom, 0px)); }
   .contact__details { gap: 0; }
-  .contact__links { display: flex; flex-wrap: wrap; justify-self: stretch; column-gap: var(--s3); }
 }
 @media (max-width: 899px) and (max-height: 600px) {
   .contact .page-band { min-height: 0; padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s2)); }
