@@ -46,7 +46,7 @@ address { font-style: normal; }
 .wrap { padding-left: var(--g); padding-right: var(--g); }
 h1, h2, p { text-wrap: pretty; }
 .nowrap { white-space: nowrap; }
-.br-m { display: none; }
+.br-m, .only-m { display: none; }
 
 /* ============ Buttons & links ============ */
 .btn {
@@ -172,8 +172,8 @@ html.drawer-open { overflow: hidden; }
   .header .header__cta .btn__icon { display: block; width: 25px; height: 25px; }
   .header__logo { padding: 0 13px; }
   .header__logo img { height: 26px; }
-  .br-m { display: inline; }
-  .br-d { display: none; }
+  .br-m, .only-m { display: inline; }
+  .br-d, .only-d { display: none; }
 }
 @media (max-width: 379px) {
   .header__right { gap: 4px; }
@@ -237,6 +237,7 @@ html.drawer-open { overflow: hidden; }
 @media (max-width: 899px) {
   /* content guide = right edge of the header logo box, as on the homepage */
   :root { --logo-box: calc(26px * 600 / 256 + 26px); }
+  .cta-pitch__lead { white-space: nowrap; } /* exactly two lines: newer Safari re-breaks short headings (text-wrap: pretty) */
   .page-title { line-height: 1.1; } /* four short lines: the 'g' of 'game' clears the 'b' of 'blind' */
   .drawer__nav a { line-height: 1.38; } /* as the homepage drawer: bigger tap targets */
 }
