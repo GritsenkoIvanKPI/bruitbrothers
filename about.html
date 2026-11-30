@@ -49,7 +49,7 @@
 .ab-principles { display: grid; padding-top: var(--s4); padding-bottom: var(--s4); }
 .ab-principle { padding: var(--s3) 0; }
 .ab-principle + .ab-principle { border-top: 1px solid rgba(240, 237, 229, 0.3); } /* same faint separator as the homepage 'What you always get' strip */
-.ab-principle h2 { font-family: var(--text); font-weight: 600; font-size: clamp(26px, 2.3vw, 42px); line-height: 1.08; letter-spacing: -0.03em; }
+.ab-principle h2 { white-space: nowrap; /* two fixed lines in every block */ font-family: var(--text); font-weight: 600; font-size: clamp(26px, 2.3vw, 42px); line-height: 1.08; letter-spacing: -0.03em; }
 .ab-principle p { margin-top: var(--s2); max-width: 40ch; font-size: 18px; line-height: var(--lh-text); }
 
 /* 5. The call, with the brothers standing on the bottom edge (as in the homepage footer) */
@@ -85,7 +85,7 @@
   /* principles: the section padding is the space above the first and below the last; even space around each rule */
   .ab-principle:first-child { padding-top: 0; }
   .ab-principle:last-child { padding-bottom: 0; }
-  .ab-principle h2 { font-size: min(26px, calc((100vw - 2 * var(--g)) / 11.4)); text-wrap: balance; }
+  .ab-principle h2 { font-size: min(26px, calc((100vw - 2 * var(--g)) / 11.4)); }
   .ab-legal { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) { .ab-hero__title { font-size: calc((100vw - 2 * var(--g)) / 12.6); } .ab-hero__l3 { display: inline; } }
@@ -106,7 +106,7 @@
   /* headings on one row, texts on the next: every text starts at the same height, whatever the heading length */
   .ab-principles { grid-template-rows: auto auto; }
   .ab-principle { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
-  .ab-principle h2 { align-self: start; }
+  .ab-principle h2 { align-self: start; font-size: min(clamp(26px, 2.3vw, 42px), calc(((100vw - 2 * var(--g)) / 3 - var(--g)) / 11.25)); } /* longest line: 'that lasts beyond the ads.' */
   .ab-principle { padding: 0 var(--g); }
   .ab-principle:first-child { padding-left: 0; }
   .ab-principle:last-child { padding-right: 0; }
@@ -200,12 +200,12 @@
 
   <section class="ab-principles on-blue wrap" aria-label="How we work">
     <article class="ab-principle" data-reveal>
-      <h2>Cultivating desire that lasts beyond the ads.</h2>
+      <h2>Cultivating desire<br> that lasts beyond the ads.</h2>
       <p>We specialize in strategic brand marketing aimed at steady brand growth. That means operating at a fundamental level, earning trust and building an emotional connection so people genuinely want your products and keep choosing them long after all the media campaigns&nbsp;end.</p>
     </article>
     <article class="ab-principle" data-reveal data-d="1">
-      <h2>Evidence behind every idea.</h2>
-      <p>Our vision for brand building is grounded in the Ehrenberg-Bass Institute’s principles and verified consumer insights. Each decision has its clear reason, with real human needs, buying behavior, and purchase motivations at the core. “It just feels right” is not our approach.</p>
+      <h2>Evidence<br> behind every idea.</h2>
+      <p>Our vision for brand building is grounded in the Ehrenberg-Bass Institute’s principles and verified consumer insights. Each decision has its clear reason, with real human needs, buying behavior, and purchase motivations at the core.<br class="br-d"> “It just feels right” is not our approach.</p>
     </article>
     <article class="ab-principle" data-reveal data-d="2">
       <h2>Highly regulated?<br> We’re highly prepared.</h2>
