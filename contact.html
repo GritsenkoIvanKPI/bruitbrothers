@@ -22,7 +22,7 @@
 /* the secondary phrase and the button are one unit: same column, same width, a tight gap */
 /* contact details: quiet, flush left */
 .contact__details { display: grid; justify-items: start; align-content: start; gap: var(--s2); font-size: 18px; line-height: var(--lh-text); }
-.contact__details p { margin: 0; }
+.contact__details p { margin: 0; text-wrap: wrap; } /* no 'pretty' re-breaking in newer Safari */
 /* email + LinkedIn always on one line; the gap gives way first on narrow screens */
 .contact__links { display: flex; white-space: nowrap; column-gap: max(10px, min(var(--s3), calc(100vw - 2 * var(--g) - 270px))); }
 /* email + LinkedIn: plain underlined links (no letter scramble) */
@@ -38,6 +38,7 @@
   .contact__cell--pitch { display: grid; align-content: center; padding-top: var(--s3); padding-bottom: var(--s3); }
   .contact__cell--info { margin: 0 var(--g); padding: var(--s2) 0 calc(var(--s2) + env(safe-area-inset-bottom, 0px)); }
   .contact__details { gap: var(--s1); }
+  .contact__details p { white-space: nowrap; font-size: min(18px, calc((100vw - 2 * var(--g)) / 17.7)); } /* address on exactly two lines */
   .contact__links a { min-height: 44px; } /* full tap targets */
 }
 @media (min-width: 900px) {
@@ -66,6 +67,7 @@
   .contact .page-band { padding-top: calc(var(--g) + 52px + var(--s1)); padding-bottom: var(--s2); }
   .contact__cell--pitch { padding: var(--s1) var(--g) var(--s1) max(var(--g), env(safe-area-inset-left, 0px)); }
   .contact__cell--info { display: grid; }
+  .contact__details p { font-size: min(18px, calc((50vw - 2 * var(--g)) / 17.7)); }
   .contact .cta-pitch__btn { min-width: 100%; }
   .contact__cell--info { margin: 0; align-content: center; padding: 0 max(var(--g), env(safe-area-inset-right, 0px)) 0 var(--g); border-top: 0; border-left: 1px solid var(--blue); }
 }
