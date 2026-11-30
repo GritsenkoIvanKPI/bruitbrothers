@@ -32,8 +32,12 @@
 .contact__cell--info { border-top: 1px solid var(--blue); }
 
 @media (max-width: 899px) {
-  .contact__cell--pitch { padding-top: var(--s3); padding-bottom: var(--s3); }
-  .contact__cell--info { padding-top: var(--s2); padding-bottom: var(--s3); margin: 0 var(--g); padding-left: 0; padding-right: 0; }
+  /* the call sits centred in the cream ground; the details stand on the bottom edge, in thumb reach */
+  .contact__ground { grid-template-rows: 1fr auto; }
+  .contact__cell--pitch { display: grid; align-content: center; padding-top: var(--s3); padding-bottom: var(--s3); }
+  .contact__cell--info { margin: 0 var(--g); padding: var(--s2) 0 calc(var(--s2) + env(safe-area-inset-bottom, 0px)); }
+  .contact__details { gap: var(--s1); }
+  .contact__links a { min-height: 44px; } /* full tap targets */
 }
 @media (min-width: 900px) {
   .contact__ground { grid-template-columns: 2fr 1fr; }
@@ -44,11 +48,25 @@
   /* details line up with the top of the phrase */
   .contact__details { padding-top: 0.35em; font-size: clamp(17px, 1.35vw, 24px); }
 }
-/* short phones (iPhone SE): a little less air so the whole page still fits one screen */
-@media (max-width: 899px) and (max-height: 740px) {
+/* short screens (Safari with its bars, iPhone SE): less air, links side by side, so the page still fits one screen */
+@media (max-width: 899px) and (max-height: 760px) {
+  .contact .page-band { padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s3)); padding-bottom: var(--s2); }
   .contact__cell--pitch { padding-top: var(--s2); padding-bottom: var(--s2); }
-  .contact__cell--info { padding-bottom: var(--s2); }
-  .contact__details { gap: var(--s1); }
+  .contact__cell--info { padding-bottom: calc(var(--s1) + env(safe-area-inset-bottom, 0px)); }
+  .contact__details { gap: 0; }
+  .contact__links { display: flex; flex-wrap: wrap; justify-self: stretch; column-gap: var(--s3); }
+}
+@media (max-width: 899px) and (max-height: 600px) {
+  .contact .page-band { min-height: 0; padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s2)); }
+}
+/* phones held sideways: call and details side by side, as on desktop */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  .contact__ground { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .contact .page-band { padding-top: calc(var(--g) + 52px + var(--s1)); padding-bottom: var(--s2); }
+  .contact__cell--pitch { padding: var(--s1) var(--g) var(--s1) max(var(--g), env(safe-area-inset-left, 0px)); }
+  .contact__cell--info { display: grid; }
+  .contact .cta-pitch__btn { min-width: 100%; }
+  .contact__cell--info { margin: 0; align-content: center; padding: 0 max(var(--g), env(safe-area-inset-right, 0px)) 0 var(--g); border-top: 0; border-left: 1px solid var(--blue); }
 }
 </style>
 </head>

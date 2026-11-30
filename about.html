@@ -68,11 +68,25 @@
 .ab-legal a:hover { opacity: 0.7; }
 
 @media (max-width: 899px) {
-  .ab-intro__copy { margin-left: calc(26px * 600 / 256 + 26px); } /* phones: starts at the logo box's right edge, as on the homepage */
+  /* phones: headings on the margin, copy and services on one guide, the logo box's right edge (as on the homepage) */
+  .ab-intro__copy, .ab-flow { margin-left: var(--logo-box); }
+  .ab-h2 { font-size: var(--t-lead); text-wrap: balance; }
+  .ab-flow { margin-top: var(--s3); }
+  .ab-flow__name { font-size: min(24px, calc((100vw - 2 * var(--g) - var(--logo-box)) / 10.7)); } /* 'Campaign Development' stays on one line */
+  .ab-flow__text, .ab-principle p { font-weight: 300; line-height: var(--lh-text); } /* the homepage's phone body copy */
+  .ab-flow__text { max-width: 46ch; }
+  .ab-flow__item--extra .ab-flow__text { text-wrap: pretty; }
+  .ab-flow { --nudge: 3.5px; }
+  /* each service arrives when it scrolls into view, not all at once off-screen */
+  .js .ab-flow > *, .js .ab-flow.is-in > * { opacity: 0; transform: translate3d(0, 12px, 0); transition-delay: 0s; }
+  .js .ab-flow > .is-in, .js .ab-flow.is-in > .is-in { opacity: 1; transform: none; }
+  /* principles: the section padding is the space above the first and below the last; even space around each rule */
+  .ab-principle:first-child { padding-top: 0; }
+  .ab-principle:last-child { padding-bottom: 0; }
+  .ab-principle h2 { font-size: min(26px, calc((100vw - 2 * var(--g)) / 11.4)); text-wrap: balance; }
+  .ab-legal { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 379px) {
-  .ab-intro__copy { margin-left: calc(22px * 600 / 256 + 30px); } /* smaller logo box on the smallest phones */
-}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .js .ab-flow > *, .js .ab-flow.is-in > * { opacity: 1; transform: none; } }
 @media (min-width: 900px) {
   /* who we are: steps in to the centre line, like the homepage intro copy */
   .ab-intro { padding-top: var(--s5); padding-bottom: 0; }
@@ -184,7 +198,7 @@
   <section class="ab-principles on-blue wrap" aria-label="How we work">
     <article class="ab-principle" data-reveal>
       <h2>Cultivating desire that lasts beyond the ads.</h2>
-      <p>We specialize in strategic brand marketing aimed at steady brand growth. That means operating at a fundamental level, earning trust and building an emotional connection so people genuinely want your products and keep choosing them long after all the media campaigns end.</p>
+      <p>We specialize in strategic brand marketing aimed at steady brand growth. That means operating at a fundamental level, earning trust and building an emotional connection so people genuinely want your products and keep choosing them long after all the media campaigns&nbsp;end.</p>
     </article>
     <article class="ab-principle" data-reveal data-d="1">
       <h2>Evidence behind every idea.</h2>

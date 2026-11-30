@@ -232,3 +232,20 @@ html.drawer-open { overflow: hidden; }
     min-height: calc(60svh - 0.2 * (var(--g) + 60px + 1.96 * var(--pt-fs) + var(--s3))); }
   .page-title { font-size: min(8vw, 158px); } /* = homepage first-screen slogan */
 }
+
+/* ============ Phones (inner pages) ============ */
+@media (max-width: 899px) {
+  /* content guide = right edge of the header logo box, as on the homepage */
+  :root { --logo-box: calc(26px * 600 / 256 + 26px); }
+  .page-title { line-height: 1.1; } /* four short lines: the 'g' of 'game' clears the 'b' of 'blind' */
+  .drawer__nav a { line-height: 1.38; } /* as the homepage drawer: bigger tap targets */
+}
+@media (max-width: 379px) { :root { --logo-box: calc(22px * 600 / 256 + 30px); } }
+/* phones held sideways: the title takes its two desktop lines, sized to the width, and nothing hides under the notch */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  .wrap, .header { padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)); }
+  .page-title { font-size: calc((100vw - 2 * var(--g)) / 12.6); line-height: 1.04; }
+  .page-title .br-m { display: none; }
+  .page-title .br-d { display: inline; }
+  .page-band { min-height: 0; padding-top: calc(var(--g) + 52px + var(--s2)); padding-bottom: var(--s2); }
+}
