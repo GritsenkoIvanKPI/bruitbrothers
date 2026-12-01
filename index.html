@@ -7,6 +7,10 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+  try { // a choice saved earlier in the cookie banner (consent.js)
+    var c = JSON.parse(localStorage.getItem('bb-consent'));
+    if (c && c.v === 1 && Date.now() - c.t < 182 * 864e5) gtag('consent', 'update', {'analytics_storage': c.analytics ? 'granted' : 'denied', 'ad_storage': c.marketing ? 'granted' : 'denied', 'ad_user_data': c.marketing ? 'granted' : 'denied', 'ad_personalization': c.marketing ? 'granted' : 'denied'});
+  } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9DQ4XHQ"></script>
 <script>
@@ -887,6 +891,8 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
 }
 </style>
 <link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="consent.css">
+<script src="consent.js" defer></script>
 <script src="booking.js" defer></script>
 </head>
 <body>
@@ -1299,8 +1305,7 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
     </div>
     <div class="footer__info">
       <p class="footer__legal">© Bruit Brothers 2026<span class="footer__sep"> |</span> <span class="footer__rights">All Rights Reserved</span></p>
-      <!-- TODO: link to the real Privacy Policy page -->
-      <a class="link link--plain footer__privacy" href="#privacy" data-decrypt>Privacy Policy</a>
+      <a class="link link--plain footer__privacy" href="/privacy" data-decrypt>Privacy Policy</a>
     </div>
     <div class="footer__mark" role="img" aria-label="The two Bruit Brothers"></div>
   </div>

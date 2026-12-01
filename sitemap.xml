@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.bruitbrothers.com/</loc>
-    <lastmod>2026-12-01T11:42:23Z</lastmod>
+    <lastmod>2026-12-01T11:59:20Z</lastmod>
   </url>
   <url>
     <loc>https://www.bruitbrothers.com/about</loc>
-    <lastmod>2026-12-01T11:42:23Z</lastmod>
+    <lastmod>2026-12-01T11:59:20Z</lastmod>
   </url>
   <url>
     <loc>https://www.bruitbrothers.com/contact</loc>
-    <lastmod>2026-12-01T11:42:23Z</lastmod>
+    <lastmod>2026-12-01T11:59:20Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bruitbrothers.com/privacy</loc>
+    <lastmod>2026-12-01T11:59:20Z</lastmod>
   </url>
 </urlset>

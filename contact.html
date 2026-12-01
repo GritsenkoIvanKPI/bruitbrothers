@@ -7,6 +7,10 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied'});
+  try { // a choice saved earlier in the cookie banner (consent.js)
+    var c = JSON.parse(localStorage.getItem('bb-consent'));
+    if (c && c.v === 1 && Date.now() - c.t < 182 * 864e5) gtag('consent', 'update', {'analytics_storage': c.analytics ? 'granted' : 'denied', 'ad_storage': c.marketing ? 'granted' : 'denied', 'ad_user_data': c.marketing ? 'granted' : 'denied', 'ad_personalization': c.marketing ? 'granted' : 'denied'});
+  } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9DQ4XHQ"></script>
 <script>
@@ -92,6 +96,8 @@
 }
 </style>
 <link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="consent.css">
+<script src="consent.js" defer></script>
 <script src="booking.js" defer></script>
 </head>
 <body>
