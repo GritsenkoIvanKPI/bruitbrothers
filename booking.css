@@ -1,0 +1,11 @@
+/* Booking window: dimmed page, white frame, cross */
+html.booking-open { overflow: hidden; }
+.booking { width: min(800px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 48px); padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; background: #fff; color: #15209f; }
+.booking::backdrop { background: rgba(21, 32, 159, 0.55); }
+.booking__frame { min-height: 100%; }
+.booking__close { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: auto; padding: 0; border: 0; background: #fff; color: #15209f; cursor: pointer; }
+.booking__close:hover { opacity: 0.7; }
+.booking__close:active { opacity: 0.5; }
+.booking__close:focus-visible { outline: 2px solid #15209f; outline-offset: -4px; }
+@media (max-width: 899px) { .booking { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); } }
+@media (max-width: 359px) { .booking { width: 100vw; } }
