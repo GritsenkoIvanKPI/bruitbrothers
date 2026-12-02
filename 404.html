@@ -32,7 +32,6 @@
 /* One blue screen, like the top band of every page: the message stands on the bottom, the way home right under it */
 .nf { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 100vh; min-height: 100svh;
   padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s4)); padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); }
-.nf__code { margin-bottom: var(--s2); font-family: var(--mono); font-size: var(--t-label); letter-spacing: 0.06em; }
 .nf__text { margin-top: var(--s2); max-width: 30ch; font-size: clamp(18px, 1.5vw, 28px); line-height: var(--lh-text); }
 .nf__btn { margin-top: var(--s3); min-width: min(100%, 420px); min-height: clamp(56px, 4.4vw, 76px); font-size: clamp(14px, 1vw, 16px); --btn-bg: #f0ede5; --btn-fg: #15209f; }
 .nf__btn:focus-visible { outline-color: #f0ede5; }
@@ -88,7 +87,6 @@
 </div>
 
 <main class="nf on-blue wrap" id="top">
-  <p class="nf__code">Error 404</p>
   <h1 class="page-title display" data-reveal data-fog>Page<br class="br-m"> not found.</h1>
   <p class="nf__text" data-reveal data-d="1">The link may be broken, or the page has moved.</p>
   <a class="btn nf__btn" href="/" data-reveal data-d="2"><span class="btn__label">Back to home&nbsp;<span class="btn__arrow" aria-hidden="true">→</span></span></a>
