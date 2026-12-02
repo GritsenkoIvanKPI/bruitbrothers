@@ -32,8 +32,12 @@
 /* One blue screen, like the top band of every page: the message stands on the bottom, the way home right under it */
 .nf { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 100vh; min-height: 100svh;
   padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s4)); padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); }
-.nf__text { margin-top: var(--s2); max-width: 30ch; font-size: clamp(18px, 1.5vw, 28px); line-height: var(--lh-text); }
-.nf__btn { margin-top: var(--s3); min-width: min(100%, 420px); min-height: clamp(56px, 4.4vw, 76px); font-size: clamp(14px, 1vw, 16px); --btn-bg: #f0ede5; --btn-fg: #15209f; }
+.nf { --nf-t: clamp(18px, 1.5vw, 28px); --nf-tail: -0.22em; } /* --nf-tail: how far the heading's last line reaches below its box (phones: 'not found.', no tails) */
+@media (min-width: 900px) { .nf { --nf-tail: 0.09em; } } /* desktop: the 'g' of 'Page' hangs below */
+/* equal visible space (--s3) between heading, text and button, measured letter to letter */
+.nf h1 { margin-bottom: var(--nf-tail); }
+.nf__text { margin-top: calc(var(--s3) - 0.17 * var(--nf-t)); max-width: 30ch; font-size: var(--nf-t); line-height: var(--lh-text); }
+.nf__btn { margin-top: calc(var(--s3) - 0.28 * var(--nf-t)); min-width: min(100%, 420px); min-height: clamp(56px, 4.4vw, 76px); font-size: clamp(14px, 1vw, 16px); --btn-bg: #f0ede5; --btn-fg: #15209f; }
 .nf__btn:focus-visible { outline-color: #f0ede5; }
 </style>
 <link rel="stylesheet" href="/booking.css">
