@@ -32,8 +32,7 @@
 /* One blue screen, like the top band of every page: the message stands on the bottom, the way home right under it */
 .nf { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 100vh; min-height: 100svh;
   padding-top: calc(var(--g) + env(safe-area-inset-top, 0px) + 52px + var(--s4)); padding-bottom: calc(var(--g) + env(safe-area-inset-bottom, 0px)); } /* button stands one gutter above the bottom edge: the same margin as left and top */
-.nf { --nf-t: clamp(18px, 1.5vw, 28px); --nf-tail: -0.22em; } /* --nf-tail: how far the heading's last line reaches below its box (phones: 'not found.', no tails) */
-@media (min-width: 900px) { .nf { --nf-tail: 0.09em; } } /* desktop: the 'g' of 'Page' hangs below */
+.nf { --nf-t: clamp(18px, 1.5vw, 28px); --nf-tail: 0.09em; } /* --nf-tail: how far the 'g' of 'Page' hangs below the heading's box */
 /* equal visible space (--s3) between heading, text and button, measured letter to letter */
 .nf h1 { margin-bottom: var(--nf-tail); }
 .nf__text { margin-top: calc(var(--s3) - 0.17 * var(--nf-t)); max-width: 30ch; font-size: var(--nf-t); line-height: var(--lh-text); }
@@ -99,7 +98,7 @@
 </div>
 
 <main class="nf on-blue wrap" id="top">
-  <h1 class="page-title display" data-reveal data-fog>Page<br class="br-m"> not found.</h1>
+  <h1 class="page-title display" data-reveal data-fog>Page not found.</h1>
   <p class="nf__text">The link may be broken, or the page has moved.</p>
   <a class="btn nf__btn" href="/"><span class="btn__label">Back to home&nbsp;<span class="btn__arrow" aria-hidden="true">→</span></span></a>
 </main>
