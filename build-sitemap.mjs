@@ -4,7 +4,7 @@ import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 const run = c => execSync(c, { encoding: 'utf8' }).trim();
 const iso = d => new Date(d).toISOString().replace(/\.\d+Z$/, 'Z');
-const urls = run('git ls-files "*.html"').split('\n').filter(f => !f.includes('/')).sort((a, b) => (b === 'index.html') - (a === 'index.html')).map(f => {
+const urls = run('git ls-files "*.html"').split('\n').filter(f => !f.includes('/') && f !== '404.html').sort((a, b) => (b === 'index.html') - (a === 'index.html')).map(f => {
   const dirty = run(`git status --porcelain -- ${f}`);
   return `  <url>\n    <loc>https://www.bruitbrothers.com/${f === 'index.html' ? '' : f.replace(/\.html$/, '')}</loc>\n    <lastmod>${iso(dirty ? Date.now() : run(`git log -1 --format=%cI -- ${f}`))}</lastmod>\n  </url>`;
 });

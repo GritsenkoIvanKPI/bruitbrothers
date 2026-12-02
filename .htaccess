@@ -1,0 +1,40 @@
+# Bruit Brothers on Hostinger: the same address rules the site had on Vercel.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One main address: https://www.bruitbrothers.com (http and the version without www redirect to it)
+RewriteCond %{HTTP_HOST} ^bruitbrothers\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.bruitbrothers\.com$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.bruitbrothers.com%{REQUEST_URI} [R=301,L,NE]
+
+# Clean addresses: /index.html -> /, /about.html -> /about
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# No trailing slash: /about/ -> /about
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /about serves about.html (top-level names only, so /about/anything is a plain 404)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+# Hostinger's temporary addresses (*.hostingersite.com) stay out of search results; the real domain is never touched
+SetEnvIfNoCase Host hostingersite\.com temp_address
+Header set X-Robots-Tag "noindex" env=temp_address
+# Images and the favicon are kept in the browser for a week
+<FilesMatch "\.(jpe?g|png|webp|ico)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
