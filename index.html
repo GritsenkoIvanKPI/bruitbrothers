@@ -450,23 +450,6 @@ html.drawer-open { overflow: hidden; }
 .pain__answer { position: relative; isolation: isolate; overflow: hidden; }
 .pain__answer-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 
-/* ============ Trusted by ============ */
-.trust { background: var(--blue); color: var(--cream); padding: var(--s4) 0; }
-.trust__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.trust__head { grid-column: 1 / -1; display: flex; align-items: center; padding: var(--s3) var(--g) var(--s1); margin: 0; }
-.trust__item { display: flex; align-items: center; justify-content: center; height: clamp(96px, 10vw, 180px); }
-/* client logo, recoloured to the brand cream */
-.trust__logo {
-  width: min(74%, 240px);
-  aspect-ratio: 417 / 120;
-  background: var(--cream);
-  -webkit-mask: url("assets/brand/client-swedish-smokeless.webp") center / contain no-repeat;
-  mask: url("assets/brand/client-swedish-smokeless.webp") center / contain no-repeat;
-  opacity: 0.85;
-  transition: opacity 0.4s var(--ease);
-}
-.trust__item:hover .trust__logo { opacity: 1; }
-
 /* ============ Services ============ */
 .services { background: #f0ede5; color: #15209f; padding-top: calc(var(--s5) / 2); padding-bottom: calc(var(--s5) / 2); } /* heading sits close to its list */
 /* same type as the 'Strategy, Creative…' and 'We're ready…' headings */
@@ -761,8 +744,6 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
      Free height is shared 2:1, so the copy sits a little above the bottom and the top rule always stays the longer one. */
   .intro__rule--end { flex: 1; min-height: var(--s3); margin: var(--s3) 0 0 var(--rule-x, 50%); } /* min is half the top rule min: 2:1 holds on short screens too */
 
-  .trust__grid { grid-template-columns: repeat(4, 1fr); }
-  .trust__head { grid-column: auto; padding: 0 var(--g); }
   .pain__answer { padding: calc(var(--s4) * 1.5) var(--g); }
   .pain__answer-text span { display: block; } /* break after 'missing', as in the layout */
 }
@@ -922,7 +903,6 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
       <li><a href="#always" data-decrypt>What you get</a></li>
             <li><a href="/about" data-decrypt>About</a></li>
       <li><a href="/contact" data-decrypt>Contact</a></li>
-      <!-- <li><a href="#clients" data-decrypt>Clients</a></li> -->
     </ul>
   </nav>
   <div class="header__right">
@@ -1042,17 +1022,6 @@ html.is-loading .header__logo { opacity: 0; } /* corner stays empty until the sh
         <a class="btn btn--block" href="https://calendly.com/hello-bruitbrothers/30min" target="_blank" rel="noopener" data-track="cta-book-audit" data-place="home-top"><span class="btn__label">Book a free brand audit&nbsp;<span class="btn__arrow" aria-hidden="true">→</span></span></a>
       </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Trusted by -->
-  <!-- Hidden for now: remove "hidden" to show the clients block again -->
-  <section class="trust" id="clients" hidden aria-labelledby="trust-title">
-    <div class="trust__grid">
-      <h2 class="trust__head label" id="trust-title">Trusted by</h2>
-      <div class="trust__item" data-reveal><span class="trust__logo" role="img" aria-label="Swedish Smokeless"></span></div>
-      <div class="trust__item" data-reveal data-d="1"><span class="trust__logo" role="img" aria-label="Swedish Smokeless"></span></div>
-      <div class="trust__item" data-reveal data-d="2"><span class="trust__logo" role="img" aria-label="Swedish Smokeless"></span></div>
     </div>
   </section>
 
