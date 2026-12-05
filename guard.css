@@ -1,0 +1,2 @@
+/* Images can't be selected, dragged out or saved with a long press (iPhone, Android). Text stays selectable. */
+img, canvas, video, svg, [role="img"] { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
